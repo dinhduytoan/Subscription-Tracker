@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhắc gia hạn — Theo dõi đăng ký cho iPhone</title>
+  <meta name="description" content="Nhắc gia hạn gom mọi gói đăng ký vào một danh sách: nhắc trước ngày gia hạn, cộng tổng chi mỗi tháng, báo khi sắp hết dùng thử. Không tài khoản, không quảng cáo, Pro mua một lần.">
+  <meta name="theme-color" content="#0B7A63">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nhắc gia hạn — Biết trước mọi khoản trừ tiền">
+  <meta property="og:description" content="Theo dõi đăng ký cho iPhone. Không tài khoản, không quảng cáo, Pro mua một lần.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="vi" href="index.html">
+  <link rel="alternate" hreflang="en" href="../index.html">
+  <link rel="stylesheet" href="../styles.css">
+  <!--
+    Thay trước khi đăng (xem README.md):
+    APP_STORE_URL, [TÊN NHÀ PHÁT TRIỂN], [EMAIL HỖ TRỢ].
+    Trang không tải gì từ bên ngoài: không font, không analytics, không script.
+  -->
+</head>
+<body>
+  <!-- Icon dùng chung (vẽ tay, không dùng SF Symbols hay logo dịch vụ) -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="currentColor"/><path d="M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 12h5M10 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M6 19v-6M12 19V5M18 19v-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 13.5V10M10 3h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.4" fill="currentColor"/><circle cx="4.5" cy="12" r="1.4" fill="currentColor"/><circle cx="4.5" cy="18" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="16" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Bỏ qua tới nội dung</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Nhắc gia hạn, về đầu trang">
+        <img src="../assets/logo.svg" alt="" width="36" height="36">
+        <span>Nhắc gia hạn</span>
+      </a>
+      <nav class="nav" aria-label="Chính">
+        <a href="#features">Tính năng</a>
+        <a href="#pricing">Bảng giá</a>
+        <a href="#privacy">Quyền riêng tư</a>
+        <a class="nav-lang" href="../index.html" lang="en" hreflang="en">English</a>
+      </nav>
+      <a class="btn btn-dark btn-sm" href="#">Tải trên App Store</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container split">
+        <div class="hero-copy">
+          <p class="pill-badge">Theo dõi đăng ký cho iPhone</p>
+          <h1>Biết trước mọi khoản trừ tiền.</h1>
+          <p class="lead">Nhắc gia hạn gom Netflix, Spotify, iCloud+ và mọi gói bạn đang trả vào một danh sách. Nhắc trước ngày gia hạn, cộng tổng chi mỗi tháng, báo khi sắp hết dùng thử.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Tải miễn phí</a>
+            <a class="link-arrow" href="#pricing">Xem bảng giá →</a>
+          </div>
+          <ul class="ticks">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Không cần tài khoản</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Không quảng cáo, không theo dõi</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Pro mua một lần</li>
+          </ul>
+        </div>
+
+        <div class="phone" role="img" aria-label="Màn hình Đăng ký của Nhắc gia hạn: tổng mỗi tháng 1.248.000 ₫, Netflix trừ tiền ngày mai, iCloud+ còn 4 ngày.">
+          <div class="screen" aria-hidden="true">
+            <div class="app-title-row">
+              <span class="app-title">Đăng ký</span>
+              <span class="fab"><svg class="ic"><use href="#i-plus"/></svg></span>
+            </div>
+            <div class="card total">
+              <div class="t-label">Tổng mỗi tháng</div>
+              <div class="t-amount">1.248.000 ₫</div>
+              <div class="t-sub">≈ 14.976.000 ₫ mỗi năm · 8 đăng ký</div>
+            </div>
+            <div class="list-label">Sắp trừ tiền · 7 ngày tới</div>
+            <div class="row due">
+              <span class="ico c-video"><svg><use href="#i-play"/></svg></span>
+              <span class="row-main"><b>Netflix</b><small class="due-text">Ngày mai</small></span>
+              <span class="row-amt"><b>260.000 ₫</b></span>
+            </div>
+            <div class="row due">
+              <span class="ico c-cloud"><svg><use href="#i-cloud"/></svg></span>
+              <span class="row-main"><b>iCloud+</b><small class="due-text">Còn 4 ngày · 23/12</small></span>
+              <span class="row-amt"><b>0,99 US$</b></span>
+            </div>
+            <div class="list-label">Tất cả</div>
+            <div class="card rows">
+              <div class="row">
+                <span class="ico c-ai"><svg><use href="#i-sparkle"/></svg></span>
+                <span class="row-main"><b>ChatGPT Plus <em class="tag-trial">Dùng thử</em></b><small>Hết dùng thử 02/01</small></span>
+                <span class="row-amt"><b>20 US$</b></span>
+              </div>
+              <div class="row">
+                <span class="ico c-music"><svg><use href="#i-music"/></svg></span>
+                <span class="row-main"><b>Spotify</b><small>Chia 4 người · 15/01</small></span>
+                <span class="row-amt"><b>29.750 ₫</b><small>/ 119.000 ₫</small></span>
+              </div>
+              <div class="row">
+                <span class="ico c-prod"><svg><use href="#i-doc"/></svg></span>
+                <span class="row-main"><b>Microsoft 365</b><small>Hằng năm · 08/03</small></span>
+                <span class="row-amt"><b>1.499.000 ₫</b></span>
+              </div>
+            </div>
+            <div class="tabbar">
+              <span class="on"><svg><use href="#i-list"/></svg>Đăng ký</span>
+              <span><svg><use href="#i-chart"/></svg>Thống kê</span>
+              <span><svg><use href="#i-sliders"/></svg>Cài đặt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 TÍNH NĂNG -->
+    <section class="band" id="features" aria-labelledby="features-title">
+      <h2 id="features-title" class="sr-only">Tính năng chính</h2>
+      <div class="container three">
+        <article class="feature">
+          <span class="f-icon f-amber"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span>
+          <h3>Nhắc trước ngày trừ tiền</h3>
+          <p>Chọn nhắc trước 1, 3 hay 7 ngày. Đủ thời gian để huỷ gói bạn không còn dùng.</p>
+        </article>
+        <article class="feature">
+          <span class="f-icon f-mint"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span>
+          <h3>Thấy tổng chi mỗi tháng</h3>
+          <p>Gói tuần, tháng, năm đều được quy về một con số mỗi tháng để bạn so sánh.</p>
+        </article>
+        <article class="feature">
+          <span class="f-icon f-blue"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg></span>
+          <h3>Không quên ngày hết dùng thử</h3>
+          <p>Ghi lại ngày hết trial và nhận nhắc trước khi lần trừ tiền đầu tiên xảy ra.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- THÊM NHANH -->
+    <section class="section" aria-labelledby="add-title">
+      <div class="container split split-rev">
+        <div class="phone phone-sheet" role="img" aria-label="Màn Thêm đăng ký: chọn Netflix từ gợi ý, nhập 260.000 VND, chu kỳ hằng tháng, nhắc trước 1 và 3 ngày.">
+          <div class="screen" aria-hidden="true">
+            <div class="grabber"></div>
+            <div class="sheet-head"><span class="accent">Huỷ</span><b>Thêm đăng ký</b><span class="accent strong">Lưu</span></div>
+            <div class="search"><svg><use href="#i-search"/></svg>Tìm dịch vụ (Netflix, Spotify…)</div>
+            <div class="chips-head"><span class="list-label">Gợi ý</span><span class="swipe">Vuốt để xem thêm →</span></div>
+            <div class="chips-scroll">
+              <span class="chip sel"><span class="ico-s c-video"><svg><use href="#i-play"/></svg></span>Netflix</span>
+              <span class="chip"><span class="ico-s c-music"><svg><use href="#i-music"/></svg></span>Spotify</span>
+              <span class="chip"><span class="ico-s c-cloud"><svg><use href="#i-cloud"/></svg></span>iCloud+</span>
+              <span class="chip"><span class="ico-s c-video"><svg><use href="#i-play"/></svg></span>YouTube Premium</span>
+            </div>
+            <span class="chip custom">+ Tự nhập</span>
+            <div class="card form">
+              <div class="f-row"><span>Tên</span><span>Netflix</span></div>
+              <div class="f-row"><span>Số tiền</span><span><b>260.000</b> <em class="cur">VND ▾</em></span></div>
+              <div class="f-row col"><span>Chu kỳ</span>
+                <span class="seg"><i>Tuần</i><i class="on">Tháng</i><i>Năm</i><i>Khác</i></span>
+              </div>
+              <div class="f-row"><span>Lần trừ tiếp theo</span><span class="date-pill">20 thg 12, 2026</span></div>
+              <div class="f-row"><span>Nhắc trước</span><span class="remind"><i class="on">1 ngày</i><i class="on">3 ngày</i><i>7 ngày</i></span></div>
+              <div class="f-row"><span>Đang dùng thử</span><span class="toggle"></span></div>
+              <div class="f-row"><span>Chia với</span><span class="stepper"><i>−</i><b>1 người</b><i>+</i></span></div>
+            </div>
+            <p class="foot-note">Giá khác nhau theo khu vực, nên bạn tự nhập số tiền trên hoá đơn của mình.</p>
+          </div>
+        </div>
+        <div class="copy">
+          <p class="eyebrow">Thêm nhanh</p>
+          <h2 id="add-title">Thêm một đăng ký trong vài giây.</h2>
+          <p class="lead">Chọn dịch vụ từ thư viện có sẵn, từ Netflix, Spotify tới FPT Play hay VieON. Nhập số tiền trên hoá đơn của bạn, chọn chu kỳ, xong.</p>
+          <ul class="bullets">
+            <li>Chu kỳ tuần, tháng, năm hoặc tuỳ chỉnh</li>
+            <li>Gói gia hạn ngày 31 vẫn đúng ngày cuối tháng</li>
+            <li>Chia gói gia đình để thấy phần của riêng bạn</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WIDGET -->
+    <section class="section section-tight" aria-labelledby="widget-title">
+      <div class="container">
+        <div class="dark-card">
+          <div class="copy">
+            <p class="eyebrow eyebrow-mint">Widget và màn hình khoá</p>
+            <h2 id="widget-title">Không cần mở app để biết sắp trừ gì.</h2>
+            <p class="lead">Khoản sắp bị trừ hiện ngay trên màn hình chính và màn hình khoá, kèm số ngày còn lại.</p>
+          </div>
+          <div class="widgets" role="img" aria-label="Widget nhỏ: Netflix trừ 260.000 ₫ ngày mai. Widget màn hình khoá: còn 1 ngày. Widget tháng này: iCloud+ ngày 23/12, ChatGPT Plus dùng thử đến 02/01.">
+            <div class="w-small" aria-hidden="true">
+              <small>Sắp trừ</small>
+              <b>Netflix</b>
+              <span class="w-chip">Ngày mai</span>
+              <strong>260.000 ₫</strong>
+            </div>
+            <div class="w-col" aria-hidden="true">
+              <div class="w-lock">
+                <span class="ring"><b>1</b><small>ngày</small></span>
+                <span><small>Netflix · ngày mai</small><strong>260.000 ₫</strong></span>
+              </div>
+              <div class="w-medium">
+                <small>Tháng này · 1.248.000 ₫</small>
+                <div class="w-line"><span><i class="dot c-cloud"></i>iCloud+</span><span>23/12</span></div>
+                <div class="w-line"><span><i class="dot c-ai"></i>ChatGPT Plus</span><span>Thử đến 02/01</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THỐNG KÊ -->
+    <section class="section" aria-labelledby="stats-title">
+      <div class="container split">
+        <div class="copy">
+          <p class="eyebrow">Thống kê</p>
+          <h2 id="stats-title">Biết tiền đang đi về đâu.</h2>
+          <p class="lead">Xem chi tiêu 6 tháng gần nhất, chia theo danh mục, và gói nào đắt nhất. Có cả đăng ký trả bằng USD, tự quy đổi theo tỷ giá bạn đặt.</p>
+        </div>
+        <div class="phone" role="img" aria-label="Màn Thống kê: tháng 12/2026 chi 1.248.000 ₫, tăng 119.000 ₫ so với tháng 11; AI chiếm 41%.">
+          <div class="screen" aria-hidden="true">
+            <div class="app-title-row"><span class="app-title">Thống kê</span></div>
+            <div class="seg seg-wide"><i class="on">Theo tháng</i><i>Theo năm</i></div>
+            <div class="card stat">
+              <div class="t-label">Tháng 12/2026</div>
+              <div class="t-amount">1.248.000 ₫</div>
+              <div class="t-sub">Tăng 119.000 ₫ so với tháng 11</div>
+              <div class="bars">
+                <span style="--h:62%"><i></i>T7</span>
+                <span style="--h:62%"><i></i>T8</span>
+                <span style="--h:66%"><i></i>T9</span>
+                <span style="--h:70%"><i></i>T10</span>
+                <span style="--h:70%"><i></i>T11</span>
+                <span class="now" style="--h:76%"><em>1,25tr</em><i></i>T12</span>
+              </div>
+              <div class="stat-foot"><span>Đắt nhất</span><b>ChatGPT Plus · 510.000 ₫</b></div>
+            </div>
+            <div class="card stat">
+              <b class="card-title">Theo danh mục</b>
+              <div class="stack"><i class="c-ai" style="flex:41"></i><i class="c-video" style="flex:27"></i><i class="c-cloud" style="flex:12"></i><i class="c-prod" style="flex:10"></i><i class="c-music" style="flex:10"></i></div>
+              <div class="cat"><span><i class="dot c-ai"></i>AI</span><span>41%</span><b>510.000 ₫</b></div>
+              <div class="cat"><span><i class="dot c-video"></i>Phim và video</span><span>27%</span><b>339.000 ₫</b></div>
+              <div class="cat"><span><i class="dot c-cloud"></i>Lưu trữ</span><span>12%</span><b>155.100 ₫</b></div>
+              <div class="cat"><span><i class="dot c-prod"></i>Công việc</span><span>10%</span><b>124.900 ₫</b></div>
+              <div class="cat"><span><i class="dot c-music"></i>Âm nhạc</span><span>10%</span><b>119.000 ₫</b></div>
+              <p class="fx">Quy đổi theo tỷ giá bạn nhập: 1 US$ = 25.500 ₫</p>
+            </div>
+            <div class="tabbar">
+              <span><svg><use href="#i-list"/></svg>Đăng ký</span>
+              <span class="on"><svg><use href="#i-chart"/></svg>Thống kê</span>
+              <span><svg><use href="#i-sliders"/></svg>Cài đặt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUYỀN RIÊNG TƯ -->
+    <section class="band band-pad" id="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <p class="eyebrow">Quyền riêng tư</p>
+        <h2 id="privacy-title">Dữ liệu của bạn ở lại với bạn.</h2>
+        <p class="lead narrow">Nhắc gia hạn không thu thập dữ liệu cá nhân. Chúng tôi không có máy chủ để lưu danh sách của bạn.</p>
+        <div class="three cards-gap">
+          <article class="p-card">
+            <h3>Không tài khoản</h3>
+            <p>Mở app là dùng. Không email, không mật khẩu.</p>
+          </article>
+          <article class="p-card">
+            <h3>Chỉ nằm trên máy bạn</h3>
+            <p>Danh sách lưu trên iPhone của bạn. Chúng tôi không xem được.</p>
+          </article>
+          <article class="p-card">
+            <h3>Không nối ngân hàng</h3>
+            <p>Bạn tự nhập, nên không cần cấp quyền vào tài khoản ngân hàng hay email.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BẢNG GIÁ -->
+    <section class="section center" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <h2 id="pricing-title" class="h-big">Một app theo dõi<br>đăng ký không nên<br>là một đăng ký nữa.</h2>
+        <p class="lead narrow mx">Dùng miễn phí với 5 đăng ký. Mở khoá Pro bằng một lần mua, không gia hạn.</p>
+        <div class="plans">
+          <article class="plan">
+            <h3>Miễn phí</h3>
+            <p class="price">0 ₫</p>
+            <ul class="checks">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Theo dõi tối đa 5 đăng ký</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Nhắc trước ngày gia hạn</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Theo dõi ngày hết dùng thử</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Widget nhỏ và xuất CSV</li>
+            </ul>
+          </article>
+          <article class="plan plan-pro">
+            <h3>Nhắc gia hạn Pro <span class="tag-once">Mua một lần</span></h3>
+            <p class="price">4,99 US$</p>
+            <ul class="checks">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Mọi thứ trong bản miễn phí</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Không giới hạn số đăng ký</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Widget vừa và màn hình khoá</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Nhiều tiền tệ, tự quy đổi tổng</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Chia gói gia đình theo người</li>
+            </ul>
+            <p class="plan-note">Giá trên App Store có thể khác theo khu vực.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-tight" aria-labelledby="faq-title">
+      <div class="container faq">
+        <h2 id="faq-title" class="center">Câu hỏi thường gặp</h2>
+        <details>
+          <summary>Nhắc gia hạn có tự huỷ đăng ký giúp tôi không?</summary>
+          <p>Không. App chỉ nhắc bạn trước ngày trừ tiền. Việc huỷ bạn làm trực tiếp với dịch vụ đó, trong phần tài khoản của họ hoặc trong Cài đặt của iPhone nếu bạn trả qua App Store.</p>
+        </details>
+        <details>
+          <summary>Nhắc gia hạn có đọc tài khoản ngân hàng hay email của tôi không?</summary>
+          <p>Không. Bạn tự nhập từng đăng ký. Nhắc gia hạn không kết nối ngân hàng, không đọc email và không gửi dữ liệu của bạn đi đâu.</p>
+        </details>
+        <details>
+          <summary>Đổi iPhone thì có mất dữ liệu không?</summary>
+          <p>Không, nếu bạn chuyển sang máy mới bằng bản sao lưu iPhone (iCloud hoặc máy tính): danh sách đi kèm bản sao lưu. Bạn cũng có thể xuất CSV bất cứ lúc nào để giữ một bản riêng.</p>
+        </details>
+        <details>
+          <summary>Pro có phải trả tiền hằng tháng không?</summary>
+          <p>Không. Pro là một lần mua qua App Store, không gia hạn, không phí định kỳ. Đổi máy thì dùng “Khôi phục giao dịch” trong app để mở lại Pro.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section-tight" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta">
+          <svg class="cta-logo" viewBox="0 0 100 100" aria-hidden="true">
+            <rect width="100" height="100" rx="24" fill="#fff"/>
+            <path d="M59.23 75.37 A27 27 0 1 1 72.12 34.51" fill="none" stroke="#0B7A63" stroke-width="11" stroke-linecap="round"/>
+            <path d="M80.10 45.91 L82.48 27.25 L61.76 41.77 Z" fill="#0B7A63"/>
+            <circle cx="76.29" cy="60.62" r="8.5" fill="#F2B13B"/>
+          </svg>
+          <h2 id="cta-title">Lần trừ tiền tiếp theo<br>sẽ không còn bất ngờ.</h2>
+          <a class="btn btn-dark" href="APP_STORE_URL"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Tải trên App Store</a>
+          <p>Dành cho iPhone và iPad</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Dinh Duy Toan</p>
+      <nav aria-label="Chân trang">
+        <a href="privacy.html">Chính sách quyền riêng tư</a>
+        <a href="mailto:dinhduytoan2207@gmail.com">Hỗ trợ: dinhduytoan2207@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
